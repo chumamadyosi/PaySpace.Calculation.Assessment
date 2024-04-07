@@ -11,7 +11,7 @@ namespace PaySpace.Calculation.Infrastructure.Data.Repository.TaxBracketLines
 {
     public interface ITaxBracketLineRepository
     {
-        Task<IEnumerable<TaxResponsePayload>> GetTaxBracketLinesWithBracketsByCountryIdAsync(int countryId);
+        Task<TaxCalculationModel> GetTaxBracketLinesWithBracketsByCountryIdAsync(int countryId ,decimal Income);
     }
 }
 

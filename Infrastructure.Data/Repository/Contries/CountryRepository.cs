@@ -1,5 +1,7 @@
 ﻿using Dapper;
 using Infrastructure.Data;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,17 +13,22 @@ namespace PaySpace.Calculation.Infrastructure.Data.Repository.Contries
 {
     public class CountryRepository : ICountryRepository
     {
-            private readonly IDbConnection _connection;
+        private readonly string _connectionString;
 
-            public CountryRepository(IDbConnection connection)
-            {
-                _connection = connection;
-            }
+        public CountryRepository(TaxDbContext context)
+        {
+            _connectionString = context.Database.GetDbConnection().ConnectionString;
+        }
 
-            public async Task<Country> GetCountryById(int id)
+
+        public async Task<Country> GetCountryById(int id)
+        {
+            using (var conn = new SqlConnection(_connectionString))
             {
-                string query = "SELECT * FROM Countries WHERE Id = @Id";
-                return await _connection.QueryFirstOrDefaultAsync<Country>(query, new { Id = id });
+                await conn.OpenAsync();
+                string query = "SELECT * FROM Countries WHERE PkCountryId = @Id";
+                return await conn.QueryFirstOrDefaultAsync<Country>(query, new { Id = id });
             }
         }
+    }
 }

@@ -47,7 +47,7 @@ public class TaxCalculationRepository : ITaxCalculationRepository
             await conn.OpenAsync();
             var query = @"
                 UPDATE TaxCalculations 
-                SET CalculatedTax = @calculatedTax, NetPay = @netPay, IsAudited = 1 
+                SET CalculatedTax = @calculatedTax, NetPay = @netPay, IsCalculated = 1 
                 WHERE PkTaxCalculationId = @taxCalculationId";
             await conn.ExecuteAsync(query, new { calculatedTax, netPay, taxCalculationId });
         }

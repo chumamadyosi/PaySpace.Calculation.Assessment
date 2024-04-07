@@ -12,11 +12,14 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.0.0" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Infrastructure.Data\PaySpace.Calculation.Infrastructure.Data.csproj" />
+    <ProjectReference Include="..\PaySpace.Calculation.Assessment.Services\PaySpace.Calculation.Assessment.Services.csproj" />
   </ItemGroup>
 
   <ItemGroup>

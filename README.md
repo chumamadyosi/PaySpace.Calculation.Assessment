@@ -57,11 +57,19 @@ Note:
 Hint: All the support queries that Bob received was from USA and SA clients. 
 
 ## My Comments
-Change Connection string tou you local and update datbase
+Change Connection string your you local and update datbase/server
+The database is created using EF core - Database first
+Target thsis project to update database PaySpace.Calculation.Infrastructure.Data, this will run the migrations 
+Run UpdatedPostDeployment.sql to add data - this is the updated seeding (found on \PaySpace.Calculation.Assessment.Database)
+Locate \calc-assignment\Infrastructure.Data\StoredProcedures and run the 2 stored procedures (GetTaxBracketLinesByCountryId and GetFlatThresholdAndTaxRateByCountryId)
+The queries are executed useing Dapper  (Dapper is a simple micro-ORM that provides fast and efficient data access by executing raw SQL queries,  It offers fine-grained control over SQL statements, allowing for optimization tailored to specific needs)
+No indexes where created. By having more time with the solution, these can be identified and created. With the data produced the select quieres seem stable. Possible index can be foun on TaxDB_Indexes.sql (C:\Users\ChumaM\source\repos\calc-assignment\Infrastructure.Data\Indexes)
+The rest of the code is self explanitory and easy to mainatained designed with simplicity  
+The code uses a Factory Method pattern
+
 Oustanding :
-Logging on all service lelev with a prexiF of TAX_ID_12: 
-Unit Test
-Distributed Cache on SELECT rate FROM TaxRates WHERE fkCountryId (because this does not change often there is noi need to read it from the db it can be cached) 
-Bug Fix
-Create SQL Idexes 
+Logging on all service level with a prexiF of TAX_ID_12: 
+Unit Test : Add more tests
+Distributed Cache on SELECT rate FROM TaxRates WHERE fkCountryId (because this does not change often there is noi need to read it from the db it can be cached)  :Done
+Bug Fix: IDo more nvestigation 
 end end-to-end testing 

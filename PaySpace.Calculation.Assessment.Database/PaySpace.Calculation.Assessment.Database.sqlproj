@@ -65,6 +65,7 @@
     <Build Include="Tables\TaxRate.sql" />
     <Build Include="Tables\Country.sql" />
     <Build Include="Tables\TaxCalculation.sql" />
+    <Build Include="SeedData\UpdatedPostDeployment.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="SeedData\PostDeployment.sql" />

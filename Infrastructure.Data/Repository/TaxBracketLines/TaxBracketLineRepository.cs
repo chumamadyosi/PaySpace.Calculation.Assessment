@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 using System.Data;
 using PaySpace.Calculation.Infrastructure.Data.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace PaySpace.Calculation.Infrastructure.Data.Repository.TaxBracketLines
 {
@@ -15,12 +16,12 @@ namespace PaySpace.Calculation.Infrastructure.Data.Repository.TaxBracketLines
     {
         private readonly string _connectionString;
 
-        public TaxBracketLineRepository(string connectionString)
+        public TaxBracketLineRepository(TaxDbContext context)
         {
-            _connectionString = connectionString;
+            _connectionString = context.Database.GetDbConnection().ConnectionString;
         }
 
-        public async Task<IEnumerable<TaxResponsePayload>> GetTaxBracketLinesWithBracketsByCountryIdAsync(int countryId)
+        public async Task<TaxCalculationModel> GetTaxBracketLinesWithBracketsByCountryIdAsync(int countryId, decimal Income)
         {
             using (var connection = new SqlConnection(_connectionString))
             {
@@ -28,15 +29,20 @@ namespace PaySpace.Calculation.Infrastructure.Data.Repository.TaxBracketLines
 
                 var parameters = new DynamicParameters();
                 parameters.Add("@CountryId", countryId);
+                parameters.Add("@Income", Income);
 
                 // Execute the stored procedure using Dapper
-                var results = await connection.QueryAsync<TaxResponsePayload>(
-                    "GetTaxBracketLinesWithBracketsByCountryId",
+                var results = await connection.QueryAsync<TaxCalculationModel>(
+                    "GetTaxBracketLinesByCountryIdAndIncome",
                     parameters,
                     commandType: CommandType.StoredProcedure
                 );
 
-                return results; // Return the mapped TaxResponsePayload objects
+                if (results != null && results.Any())
+                {
+                    return results.FirstOrDefault();
+                }
+                return null;
             }
         }
     }
