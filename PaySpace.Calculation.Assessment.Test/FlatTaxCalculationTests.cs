@@ -32,8 +32,8 @@ namespace PaySpace.Calculation.Assessment.Test
                 Rate = 20, 
                 Income = 1000 
             };
-            var expectedTax = 200; 
-            var expectedNetPay = 800;
+            var expectedTax = 200; //todo
+            var expectedNetPay = 800;//todo
 
             // Act
             var result = await _strategy.CalculateTax(rate);
